@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pelestarian Bahasa Daerah</title>
+  <!-- Hubungkan ke file CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app-container" id="app">
+  <!-- ===== HEADER ===== -->
+  <div class="app-header">
+    <h1>
+      Pelatihan Dokumentasi dan Penulisan Teks Bahasa Daerah
+      <small>Upaya Pelestarian Bahasa Terancam Punah</small>
+    </h1>
+    <div class="sub-logo">
+      <span>🌏 Nusantara</span>
+      <span style="background: #c89d7a; color: #2a1d13;">📍 2025</span>
+    </div>
+  </div>
+
+  <!-- ===== HALAMAN 1: BERANDA ===== -->
+  <div id="pageHome" class="page active">
+    <div class="card-info">
+      <h3>📢 Mengapa Ini Penting?</h3>
+      <p>
+        Dari <strong>718 bahasa daerah</strong> di Indonesia, <span class="highlight">11 bahasa dinyatakan punah</span> 
+        dan puluhan lainnya terancam. Dokumentasi &amp; penulisan teks adalah langkah nyata menyelamatkan warisan leluhur.
+      </p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-item"><div class="number">718</div><div class="label">Bahasa Daerah</div></div>
+      <div class="stat-item"><div class="number">11</div><div class="label">Punah</div></div>
+      <div class="stat-item"><div class="number">42</div><div class="label">Terancam Kritis</div></div>
+    </div>
+
+    <div class="card-info" style="border-left-color: #b58b6b;">
+      <h3>🎯 Tujuan Pelatihan</h3>
+      <p>
+        ✅ Mengenal kosakata dasar bahasa Jawa, Sunda, Bali &amp; Batak.<br />
+        ✅ Melatih menerjemahkan kalimat sehari-hari ke bahasa daerah.<br />
+        ✅ Mengenal aksara tradisional Nusantara.<br />
+        ✅ Menumbuhkan rasa cinta terhadap identitas budaya.
+      </p>
+    </div>
+    <p style="text-align:center; color:#7a6452; font-size:0.8rem; margin-top:6px;">
+      Klik tab di bawah untuk mulai berlatih!
+    </p>
+    <p style="text-align:center; margin-top:12px;">
+      <a href="http://localhost/pelestarian_bahasa/" target="_blank" rel="noopener noreferrer" style="display:inline-block; padding:10px 18px; background:#8f6a44; color:#fff; border-radius:999px; text-decoration:none; font-weight:600; box-shadow:0 6px 18px rgba(0,0,0,0.08);">
+        Buka Situs Lokal
+      </a>
+    </p>
+  </div>
+
+  <!-- ===== HALAMAN 2: KUIS KOSAKATA ===== -->
+  <div id="pageQuiz" class="page">
+    <div class="q-badge" id="quizBadge">📝 Kuis Kosakata</div>
+    <div class="question-text" id="quizQuestion">Memuat soal...</div>
+    <div class="options" id="quizOptions"></div>
+    <div class="feedback-box" id="quizFeedback"><strong>💡 Pembahasan:</strong> <span id="quizFeedbackText"></span></div>
+    <div class="clearfix">
+      <button class="btn-next" id="quizNextBtn" disabled onclick="nextQuiz()">Lanjut ➜</button>
+    </div>
+  </div>
+
+  <!-- ===== HALAMAN 3: TERJEMAHAN ===== -->
+  <div id="pageTranslate" class="page">
+    <div class="q-badge">🌐 Terjemahkan!</div>
+    <div class="translate-box">
+      <div class="ind" id="translateInd">"Selamat pagi, apa kabar?"</div>
+      <div class="arrow">⬇️</div>
+      <div style="font-weight:600; color:#5d3f28;" id="translateTargetLang">(Bahasa Jawa)</div>
+    </div>
+    <div class="options" id="translateOptions"></div>
+    <div class="feedback-box" id="translateFeedback"><strong>💡 Pembahasan:</strong> <span id="translateFeedbackText"></span></div>
+    <div class="clearfix">
+      <button class="btn-next" id="translateNextBtn" disabled onclick="nextTranslate()">Lanjut ➜</button>
+    </div>
+  </div>
+
+  <!-- ===== HALAMAN 4: AKSARA ===== -->
+  <div id="pageAksara" class="page">
+    <div class="q-badge">✍️ Aksara Nusantara</div>
+    <p style="font-size:0.9rem; color:#3e2c1b; margin-bottom:12px;">
+      Aksara tradisional adalah <strong>identitas literasi</strong> bangsa. Kenali beberapa di antaranya:
+    </p>
+    <div class="aksara-grid" id="aksaraGrid">
+      <!-- diisi JS -->
+    </div>
+    <div style="margin-top:18px; background:#eee7de; border-radius:16px; padding:14px; text-align:center;">
+      <p style="font-size:0.85rem; color:#3e2c1b;">
+        💡 <strong>Tips:</strong> Coba tulis ulang aksara-aksara ini di buku latihanmu!
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== HALAMAN 5: HASIL / SKOR ===== -->
+  <div id="pageResult" class="page">
+    <div class="result-box">
+      <h2 style="color:#3e2c1b;">🏆 Pelatihan Selesai!</h2>
+      <div class="big-score" id="finalScoreDisplay">0 / 0</div>
+      <p style="color:#5f4a36;">Skor gabungan Kuis + Terjemahan</p>
+      <div class="motivation" id="motivationMessage">
+        <strong>📖 Pesan Pelestarian:</strong><br />
+        Setiap kata yang kita pelajari adalah <strong>napas budaya</strong> yang kita hidupkan kembali.
+        Teruslah belajar dan bagikan ke teman-temanmu!
+      </div>
+      <button class="btn-next" onclick="resetAll()" style="float:none; margin:0 auto; display:inline-block;">🔄 Mulai Ulang</button>
+    </div>
+  </div>
+
+  <!-- ===== NAVIGASI BAWAH (TAB) ===== -->
+  <div class="bottom-nav">
+    <button class="nav-item active" data-page="pageHome">
+      <span class="icon">🏠</span> Beranda
+    </button>
+    <button class="nav-item" data-page="pageQuiz">
+      <span class="icon">📝</span> Kuis
+    </button>
+    <button class="nav-item" data-page="pageTranslate">
+      <span class="icon">🔄</span> Terjemah
+    </button>
+    <button class="nav-item" data-page="pageAksara">
+      <span class="icon">✍️</span> Aksara
+    </button>
+  </div>
+</div>
+
+<!-- Hubungkan ke file JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>
